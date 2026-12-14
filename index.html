@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eaglercraft Versions</title>
+<script>
+  // Language: Chinese browsers are sent to ?zh automatically; ?zh shows the Chinese page.
+  (function () {
+    var isZh = new URLSearchParams(location.search).has("zh");
+    if (!isZh) {
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (first.indexOf("zh") === 0) {
+        location.replace(location.pathname + (location.search ? location.search + "&zh" : "?zh") + location.hash);
+      }
+    }
+    window.LANG = isZh ? "zh" : "en";
+    if (isZh) document.documentElement.lang = "zh-CN";
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&family=VT323&display=swap" rel="stylesheet">
@@ -221,6 +235,19 @@
   .side iconify-icon { font-size: 18px; }
 
   footer { margin-top: 20px; color: var(--muted); font-size: 18px; }
+  /* Chinese: the pixel fonts have no CJK glyphs, so use a system font at adjusted sizes */
+  html[lang="zh-CN"] body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 16px; }
+  html[lang="zh-CN"] .lead,
+  html[lang="zh-CN"] .about-intro { font-size: 17px; line-height: 1.5; }
+  html[lang="zh-CN"] .desc,
+  html[lang="zh-CN"] .about-item p,
+  html[lang="zh-CN"] .about-note,
+  html[lang="zh-CN"] footer { font-size: 15px; line-height: 1.5; }
+  html[lang="zh-CN"] .about-kicker,
+  html[lang="zh-CN"] .about-item strong,
+  html[lang="zh-CN"] .badge { font-family: "Silkscreen", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; }
+  html[lang="zh-CN"] .about h2 { font-family: "Silkscreen", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; }
+
   .err { display: none; margin-top: 22px; padding: 8px 12px; background: #3a1f1a; border: 3px solid #8c3a2c; color: #f0a090; }
 </style>
 </head>
@@ -230,23 +257,23 @@
 <div class="wrap">
   <header>
     <h1>Eaglercraft <span class="tag">Versions</span><span class="cursor">_</span></h1>
-    <p class="lead">Minecraft in your browser!<br>Credits to Eaglercraft, Claude Code</p>
+    <p class="lead" data-i18n="lead">Minecraft in your browser!<br>Credits to Eaglercraft, Claude Code</p>
   </header>
   <div class="rows" id="rows"></div>
-  <div class="err" id="err">The list broke. Refresh and try again.</div>
-  <footer>Click a file to start Minecrafting</footer>
+  <div class="err" id="err" data-i18n="err">The list broke. Refresh and try again.</div>
+  <footer data-i18n="footer">Click a file to start Minecrafting</footer>
 </div>
 <aside class="about" aria-labelledby="about-title">
-  <div class="about-kicker">READ ME !!!</div>
-  <h2 id="about-title">EAGLERCRAFT BY MANOOB</h2>
-  <p class="about-intro">Versions with RECOMMENDED tags are the latest, best optimized versions!</p>
+  <div class="about-kicker" data-i18n="kicker">READ ME !!!</div>
+  <h2 id="about-title" data-i18n="about_title">EAGLERCRAFT BY MANOOB</h2>
+  <p class="about-intro" data-i18n="about_intro">Versions with RECOMMENDED tags are the latest, best optimized versions!</p>
 
   <div class="about-list">
     <div class="about-item">
       <span class="about-icon"><iconify-icon icon="pixelarticons:play"></iconify-icon></span>
       <div>
-        <strong>MORE PROJECTS</strong>
-        <p>
+        <strong data-i18n="more_t">MORE PROJECTS</strong>
+        <p data-i18n="more_p">
         Please check out
         <a class="domain-link" href="https://manoob.top" target="_blank" rel="noopener noreferrer">manoob.top</a>
         for more useful projects by Manoob.
@@ -256,8 +283,8 @@
     <div class="about-item">
       <span class="about-icon"><iconify-icon icon="pixelarticons:device-laptop"></iconify-icon></span>
       <div>
-        <strong>OLD URL</strong>
-      <p>
+        <strong data-i18n="old_t">OLD URL</strong>
+      <p data-i18n="old_p">
       New shorter domain
       <a class="domain-link" href="https://mc.manoob.top" target="_blank" rel="noopener noreferrer">mc.manoob.top</a>.
       The old one now links to this site!
@@ -267,8 +294,8 @@
     <div class="about-item">
       <span class="about-icon"><iconify-icon icon="pixelarticons:folder"></iconify-icon></span>
       <div>
-        <strong>MULTIPLAYER</strong>
-      <p>
+        <strong data-i18n="mp_t">MULTIPLAYER</strong>
+      <p data-i18n="mp_p">
         Join our anarchy multiplayer server at
         <a class="domain-link" href="https://mc.manoob.top/horizon-web-26.3-modded/index.html" target="_blank" rel="noopener noreferrer">wss://s.manoob.top</a>.
         Griefing and PVP are allowed.
@@ -277,7 +304,7 @@
     </div>
   </div>
 
-  <p class="about-note">TIP: Multiplayer is recommended for builds whose descriptions mention singleplayer lag. Your experience will depend on your device and connection.</p>
+  <p class="about-note" data-i18n="note">TIP: Multiplayer is recommended for builds whose descriptions mention singleplayer lag. Your experience will depend on your device and connection.</p>
 </aside>
 </main>
 <script>
@@ -301,6 +328,42 @@
     "launch_about_blank.html": "Loads in about:blank. Bypass url filters like Dyknow",
     "resource_packs": "Fun working resource packs",
   };
+
+  const DESC_ZH = {
+    "26.2.html": "可能非常卡（真的很卡！）",
+    "1.20.6.html": "单人模式可能卡顿，推荐玩多人",
+    "1.16.5.html": "已优化，低配电脑也能流畅运行",
+    "1.19.4.html": "洞穴与山崖完整更新，推荐玩多人",
+    "26.3_horizon.html": "由 nobuildersnotools 团队深度优化，Chromebook 上也能稳定 60 帧",
+    "26.3_horizon_modded.html": "Manoob 魔改版，加入小地图和世界地图，性能可能下降",
+    "launch_about_blank.html": "在 about:blank 中加载，可绕过 Dyknow 等网址过滤",
+    "resource_packs": "好玩又能用的资源包",
+  };
+
+  const I18N_ZH = {
+    title: "Eaglercraft 版本列表",
+    lead: "在浏览器里玩我的世界！<br>感谢 Eaglercraft、Claude Code",
+    err: "列表加载失败，请刷新重试。",
+    footer: "点击一个文件开始玩",
+    kicker: "必读 !!!",
+    about_title: "EAGLERCRAFT BY MANOOB",
+    about_intro: "带有「推荐」标签的版本是最新、优化最好的版本！",
+    more_t: "更多项目",
+    more_p: '更多 Manoob 的实用项目，请看 <a class="domain-link" href="https://manoob.top" target="_blank" rel="noopener noreferrer">manoob.top</a>。',
+    old_t: "旧网址",
+    old_p: '新的短域名 <a class="domain-link" href="https://mc.manoob.top" target="_blank" rel="noopener noreferrer">mc.manoob.top</a>。旧网址现在也会跳转到这里！',
+    mp_t: "多人游戏",
+    mp_p: '欢迎加入我们的无政府多人服务器 <a class="domain-link" href="https://mc.manoob.top/horizon-web-26.3-modded/index.html" target="_blank" rel="noopener noreferrer">wss://s.manoob.top</a>。允许破坏和 PVP。',
+    note: "提示：描述里写着单人模式卡顿的版本，建议玩多人。实际体验取决于你的设备和网络。",
+  };
+
+  if (LANG === "zh") {
+    document.title = I18N_ZH.title;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const t = I18N_ZH[el.dataset.i18n];
+      if (t) el.innerHTML = t;
+    });
+  }
 
   // Files that get the gold "Recommended" tag (names must match exactly)
   const RECOMMENDED = ["26.3_horizon.html"];
@@ -370,7 +433,7 @@
       if (DESC[item.name]) {
         const desc = document.createElement("span");
         desc.className = "desc";
-        desc.textContent = DESC[item.name];
+        desc.textContent = (LANG === "zh" && DESC_ZH[item.name]) || DESC[item.name];
         meta.append(desc);
       }
 
@@ -388,7 +451,7 @@
       if (RECOMMENDED.includes(item.name)) {
         const badge = document.createElement("span");
         badge.className = "badge";
-        badge.textContent = "Recommended";
+        badge.textContent = LANG === "zh" ? "推荐" : "Recommended";
         a.append(badge);
       }
 
